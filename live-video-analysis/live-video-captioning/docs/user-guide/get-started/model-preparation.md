@@ -22,14 +22,14 @@ Use the helper script with the following arguments:
 ```bash
 ./model_download_scripts/download_models.sh \
   --model <huggingface-model-id> \
-  --type <vlm|vision> \
+  --type <vlm|vision|llm> \
   --weight-format <int4|int8|fp16> \
   --device <CPU|GPU|NPU>
 ```
 
 **Parameters:**
 - `--model`: Hugging Face model identifier (for example, `OpenGVLab/InternVL2-1B`).
-- `--type`: Model category. Use `vlm` for Vision Language Models, `vision` for object-detection models.
+- `--type`: Model category. Use `vlm` for Vision Language Models, `vision` for object-detection models, `llm` for Large Language Models.
 - `--weight-format`: Precision/quantization format. Supported values are `int4`, `int8`, and `fp16`.
 - `--device`: Target conversion device (for example, `CPU`, `GPU` or `NPU`, depending on host support).
 
@@ -149,6 +149,27 @@ Then enable detection in `.env`:
 
 ```bash
 ENABLE_DETECTION_PIPELINE=true
+```
+
+## Optional: Download an LLM Model for RAG
+
+Download an LLM model only if you plan to enable the RAG:
+
+```bash
+./model_download_scripts/download_models.sh \
+  --model microsoft/Phi-3.5-mini-instruct \
+  --type llm \
+  --device CPU \
+  --weight-format int8
+```
+
+The model is prepared under `llm_models/`.
+
+Then enable RAG in `.env`:
+
+```bash
+COMPOSE_PROFILES=rag
+ENABLE_RAG=true
 ```
 
 ## Troubleshooting

@@ -127,11 +127,13 @@ DEFAULT_RTSP_URL=rtsp://192.168.1.10:8554/stream
 
 #### Enable Alert Mode
 
-Set `ALERT_MODE=true` to activate alert-style visual highlighting. After starting the application, define keyword rules directly in the **Alert Rules** panel on the dashboard. See [Enable Alert Mode](./how-to-guides/enable-alert-mode.md) for full details.
+Set `ALERT_MODE=true` to activate alert-style visual highlighting. After starting the application, define keyword rules directly in the **Alert Rules** panel on the dashboard.
 
 ```bash
 ALERT_MODE=true
 ```
+
+See [Enable Alert Mode](./how-to-guides/enable-alert-mode.md) for full details.
 
 #### Enable Object Detection
 
@@ -150,6 +152,29 @@ Download a detection model. For example:
 This places the model under `ov_detection_models/`.
 
 See [Configure Object Detection Pipeline](./how-to-guides/configure-object-detection-pipeline.md) for full details.
+
+#### Enable RAG Chatbot
+
+Set `COMPOSE_PROFILES=rag` and `ENABLE_RAG=true` to activate the Retrieval-Augmented Generation (RAG) feature to build knowledge bases from stream captions then use them for user query responses.
+
+```bash
+COMPOSE_PROFILES=rag
+ENABLE_RAG=true
+```
+
+Download a large language model for the RAG question answering. For example:
+
+```bash
+./model_download_scripts/download_models.sh \
+  --model microsoft/Phi-3.5-mini-instruct \
+  --type llm \
+  --device CPU \
+  --weight-format int8
+```
+
+This places the model under `llm_models/`.
+
+See [Enable RAG Chatbot](./how-to-guides/enable-rag-chatbot.md) for full details.
 
 ### 5. Start the application
 

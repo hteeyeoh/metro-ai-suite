@@ -27,7 +27,7 @@ The key features are:
 
 **Object-Detection-Model Support**: Optionally integrate YOLO-based detection models into the pipeline to enable object detection and frame filtering.
 
-**Helm Deployment**: Deploy the full stack on Kubernetes with the bundled Helm chart and configurable override values.
+**RAG Chatbot**: Optionally convert generated captions into searchable embeddings stored in a vector database (VDMS), then answer natural-language questions about the live video context using an OpenVINO-optimized LLM. Enabled via the `rag` Docker Compose profile and surfaced as a chat panel on the dashboard.
 
 ## Use Cases
 
@@ -38,6 +38,8 @@ The key features are:
 **Performance Benchmarking**: Evaluate VLM performance on Intel® hardware by comparing throughput, latency, and resource utilization across different models and pipeline configurations.
 
 **Intelligent Surveillance**: Deploy custom prompts (for example, “Is there a person in the frame?”) for security and safety monitoring workflows.
+
+**Video Content Search and Q&A**: With the optional RAG chatbot enabled, build a searchable knowledge base from surveillance, educational, or archival videos, then ask natural-language questions about live or recorded streams and get answers grounded in the actual captions and context.
 
 <!--hide_directive
 :::{toctree}
