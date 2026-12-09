@@ -84,7 +84,6 @@ Video sources must be `rtsp://` or `/dev/videoN`; the API rejects `file://`.
 | `video-caption/tests/` | pytest suite (`conftest.py` + `test_*.py`). |
 | `video-caption/ui/` | Frontend static files served at `/`. |
 | `rag/` | RAG FastAPI application package (backend + UI + tests). |
-| `charts/` | Helm chart + subcharts for Kubernetes. |
 | `scripts/` | `setup_env.sh`, `setup_proxy_rtsp.sh`, `setup.sh`, `setup_embeddings.sh`. |
 | `model_download_scripts/` | `download_models.sh` model helper. |
 | `pipeline_server_patches/` | Patches applied to the pipeline server image. |
@@ -96,7 +95,7 @@ Video sources must be `rtsp://` or `/dev/videoN`; the API rejects `file://`.
 Python >=3.12 + FastAPI/Uvicorn (backend, deps in `video-caption/uv.lock`, managed with
 uv), paho-mqtt for MQTT, OpenVINO Vision Language Models (InternVL, MiniCPM) for
 inference, DL Streamer for the media pipeline, vanilla JS + SSE + WebRTC for the
-dashboard, Docker Compose for local deploy and Helm for Kubernetes.
+dashboard, Docker Compose for local deploy.
 
 ## Conventions
 

@@ -218,7 +218,6 @@ docker compose down
 ## Advanced paths
 
 - [Build from Source](./get-started/build-from-source.md)
-- [Deploy with Helm](./get-started/deploy-with-helm.md)
 - [Run Unit Tests](./get-started/run-unit-tests.md)
 - [API Reference](./api-reference.md)
 - [Known Issues](./known-issues.md)
@@ -230,7 +229,6 @@ docker compose down
 ./get-started/system-requirements.md
 ./get-started/model-preparation.md
 ./get-started/build-from-source.md
-./get-started/deploy-with-helm.md
 ./get-started/simulated-rtsp-stream-guide.md
 ./get-started/run-unit-tests.md
 
