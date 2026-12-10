@@ -12,7 +12,7 @@ This section explains the environment variables used to configure the Smart Rout
 | Variable | Default | Description |
 | -------- | ------- | ----------- |
 | `HOST_IP` | Auto-detected | Host IP address for the application. Automatically detected from the network interface. Falls back to `127.0.0.1` if detection fails. |
-| `TAG` | `latest` | Docker image tag to use when building and running containers. |
+| `TAG` | `2026.3.0` | Docker image tag to use when building and running containers. |
 
 ## Network Configuration
 
@@ -51,7 +51,7 @@ Here are some example values being set and then used to run the application :
 ```bash
 export AI_ROUTE_PLANNER_PORT=8080
 export LOG_LEVEL=DEBUG
-export TAG=latest
+export TAG=2026.3.0
 export LOG_LEVEL=INFO
 export TRAFFIC_BUFFER_DURATION=60
 export DATA_RETENTION_HOURS=24

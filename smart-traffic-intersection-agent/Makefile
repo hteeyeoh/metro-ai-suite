@@ -17,7 +17,7 @@
 #   make undeploy          - Stop the application
 #
 # Configuration:
-#   TAG                         - Image tag (default: latest)
+#   TAG                         - Image tag (default: 2026.3.0)
 #   REGISTRY                    - Image registry (default: empty)
 #   LOG_LEVEL                   - Logging level (default: INFO)
 #   VLM_MODEL_NAME              - VLM model (default: OpenVINO/Phi-3.5-vision-instruct-int8-ov)
@@ -33,7 +33,7 @@ SHELL := bash -eu -o pipefail
 # ==============================================================================
 
 SERVICE_NAME := smart-traffic-intersection-agent
-VERSION ?= latest
+VERSION ?= 2026.3.0
 PYTHON_VERSION := 3.11
 
 # ==============================================================================
@@ -41,7 +41,7 @@ PYTHON_VERSION := 3.11
 # ==============================================================================
 
 DEFAULT_REGISTRY :=
-DEFAULT_TAG := latest
+DEFAULT_TAG := 2026.3.0
 
 # ==============================================================================
 # Component Configuration
@@ -56,7 +56,7 @@ traffic-agent_DOCKERFILE := ./src/Dockerfile
 traffic-agent_LANG := python
 
 # OVMS dependency (pre-built, not built by this Makefile)
-OVMS_IMAGE := openvino/model_server:2026.1
+OVMS_IMAGE := openvino/model_server:2026.5.0
 
 # ==============================================================================
 # Deployment Configuration

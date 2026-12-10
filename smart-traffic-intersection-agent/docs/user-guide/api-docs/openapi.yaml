@@ -3,7 +3,7 @@ openapi: 3.1.0
 info:
   title: Traffic Intersection Agent API
   description: Lightweight traffic analysis service for single intersection monitoring
-  version: 1.0.0
+  version: 2026.3.0
 paths:
   "/api/v1/traffic/current":
     get:

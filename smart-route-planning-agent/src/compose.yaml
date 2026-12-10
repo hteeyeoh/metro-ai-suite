@@ -7,7 +7,7 @@ networks:
 
 services:
   route-planner-agent:
-    image: intel/smart-route-planning-agent:${TAG:-latest}
+    image: intel/smart-route-planning-agent:${TAG:-2026.3.0}
     ports:
       - "${AI_ROUTE_PLANNER_PORT:-7864}:7860"
       - "${INTERSECTIONS_API_PORT:-8765}:8765"
@@ -41,7 +41,7 @@ services:
 
   # Provides Intel hardware info (CPU / GPU / NPU) shown at the top of the UI.
   metrics-manager:
-    image: intel/metrics-manager:2026.3.0-rc2
+    image: intel/metrics-manager:2026.3.0
     privileged: true
     volumes:
       - /sys:/sys

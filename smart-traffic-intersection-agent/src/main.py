@@ -123,7 +123,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=api_name,
         description="Single intersection monitoring Agent API for traffic analysis and alerts",
-        version="1.0.0",
+        version="2026.3.0",
         lifespan=lifespan
     )
     

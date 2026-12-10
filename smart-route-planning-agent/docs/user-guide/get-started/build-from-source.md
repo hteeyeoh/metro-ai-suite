@@ -15,10 +15,10 @@ This section shows how to build the Smart Route Planning Agent from source and r
 2. _**(Optional)**_ Set tag for the image to be built:
 
     ```bash
-    export TAG=<build_tag>      # e.g.  dev-081726
+    export TAG=2026.3.0      # Override to use a custom build tag.
     ```
 
-    This tag will be used for building the image locally and running the application. If not set, default tag `latest` would be used.
+    This tag will be used for building the image locally and running the application. If not set, default tag `2026.3.0` would be used.
 
 3. Configure the Smart Traffic Intersection Agent Endpoints:
 
@@ -60,8 +60,8 @@ You can also configure only a single instance, but a minimum of three _Smart Tra
    source setup.sh --setup
    ```
 
-This builds the `intel/smart-route-planning-agent:<build_tag>` image locally and runs the entire application suite.
-If `TAG` variable is not set, image will be built as `intel/smart-route-planning-agent:latest`.
+This builds the `intel/smart-route-planning-agent:2026.3.0` image locally and runs the entire application suite.
+Set `TAG` to a custom build tag to override the default `2026.3.0` tag.
 
 The UI URL is displayed when the application is successfully run: `http://<host-ip>:7864`. Open it in your browser to access the application.
 

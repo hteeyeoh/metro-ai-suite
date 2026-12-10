@@ -2082,7 +2082,7 @@ wheels = [
 
 [[package]]
 name = "smart-traffic-intersection-agent"
-version = "1.0.0"
+version = "2026.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },

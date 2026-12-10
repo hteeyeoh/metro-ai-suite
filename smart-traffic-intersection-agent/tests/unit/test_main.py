@@ -56,7 +56,7 @@ class TestCreateApp:
         
         app = create_app()
         
-        assert app.version == "1.0.0"
+        assert app.version == "2026.3.0"
 
     def test_create_app_has_description(self):
         """Test app has description set."""

@@ -108,7 +108,7 @@ else
     unset COMPOSE_PROFILES
 fi
 
-TAG=${TAG:-latest}
+TAG=${TAG:-2026.3.0}
 echo -e "${GREEN}Environment variables set:${NC}"
 echo -e "  HOST_IP: ${YELLOW}$HOST_IP${NC}"
 echo -e "  Using TAG: ${YELLOW}$TAG${NC}"

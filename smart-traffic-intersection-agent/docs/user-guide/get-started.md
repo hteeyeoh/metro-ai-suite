@@ -28,7 +28,7 @@ gated or private model, obtain the necessary model access and set an authorized 
 
   ```bash
   export REGISTRY="intel"
-  export TAG="2026.3.0-rc2"
+  export TAG="2026.3.0"
   ```
 
 ## Quick Start with Setup Script
@@ -40,7 +40,7 @@ Traffic Intersection Agent.
 ### 1. Clone the Suite
 
 Go to the target directory of your choice and clone the suite.
-If you want to clone a specific release branch, replace `main` with the desired tag.
+The commands below use the `release-2026.3.0` branch.
 To learn more on partial cloning, check the [Repository Cloning guide](https://docs.openedgeplatform.intel.com/2026.3/OEP-articles/contribution-guide.html#repository-cloning-partial-cloning).
 
 ```bash
@@ -174,7 +174,7 @@ locations on the same machine for `n` required instances.
 1. Clone the repository into a new directory:
 
    ```bash
-   git clone --depth 1 https://github.com/open-edge-platform/metro-ai-suite.git metro-ai-suite-instance1
+   git clone --depth 1 --branch release-2026.3.0 https://github.com/open-edge-platform/metro-ai-suite.git metro-ai-suite-instance1
    cd metro-ai-suite-instance1/smart-traffic-intersection-agent/
    ```
 
@@ -223,7 +223,7 @@ locations on the same machine for `n` required instances.
 1. Open a new terminal window and move to new directory. Clone the repository into the new directory:
 
    ```bash
-   git clone --depth 1 https://github.com/open-edge-platform/metro-ai-suite.git metro-ai-suite-instance2
+   git clone --depth 1 --branch release-2026.3.0 https://github.com/open-edge-platform/metro-ai-suite.git metro-ai-suite-instance2
    cd metro-ai-suite-instance2/smart-traffic-intersection-agent/
    ```
 
@@ -327,7 +327,7 @@ export METRICS_MANAGER_PRIVILEGED=True       # Required for GPU/NPU host telemet
 The **System Telemetry** panel in the UI is backed by Metrics Manager. If you override the
 Metrics Manager endpoint, keep `METRICS_MANAGER_URL` and `METRICS_STREAM_URL` reachable from
 the Traffic Intersection Agent container. Docker Compose uses the published
-`intel/metrics-manager:2026.3.0-rc2` image by default; set `METRICS_MANAGER_IMAGE` and
+`intel/metrics-manager:2026.3.0` image by default; set `METRICS_MANAGER_IMAGE` and
 `METRICS_MANAGER_TAG` only when deploying a custom Metrics Manager build.
 
 ### Customizing the video used by sample application

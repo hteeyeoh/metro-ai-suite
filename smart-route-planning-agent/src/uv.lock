@@ -1736,7 +1736,7 @@ wheels = [
 
 [[package]]
 name = "smart-route-planning-agent"
-version = "0.1.0"
+version = "2026.3.0"
 source = { virtual = "." }
 dependencies = [
     { name = "folium" },

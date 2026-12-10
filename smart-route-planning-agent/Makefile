@@ -17,7 +17,7 @@
 #   make undeploy          - Stop the application
 #
 # Configuration:
-#   TAG                         - Image tag (default: latest)
+#   TAG                         - Image tag (default: 2026.3.0)
 #   REGISTRY                    - Image registry (default: empty)
 #   AI_ROUTE_PLANNER_PORT       - UI port (default: 7864)
 #   LOG_LEVEL                   - Logging level (default: INFO)
@@ -32,7 +32,7 @@ SHELL := bash -eu -o pipefail
 # ==============================================================================
 
 SERVICE_NAME := smart-route-planning-agent
-VERSION ?= latest
+VERSION ?= 2026.3.0
 PYTHON_VERSION := 3.12
 
 # ==============================================================================
@@ -40,7 +40,7 @@ PYTHON_VERSION := 3.12
 # ==============================================================================
 
 DEFAULT_REGISTRY :=
-DEFAULT_TAG := latest
+DEFAULT_TAG := 2026.3.0
 
 # ==============================================================================
 # Component Configuration

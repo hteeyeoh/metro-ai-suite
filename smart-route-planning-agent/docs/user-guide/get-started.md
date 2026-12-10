@@ -13,7 +13,7 @@ platform, see [Docker Documentation](https://docs.docker.com/) for an introducti
 
 1. **Clone the Repository:**
 
-   If you want to clone a specific release branch, replace `main` with the desired tag.
+   The commands below use the `release-2026.3.0` branch.
    To learn more on partial cloning, check the [Repository Cloning guide](https://docs.openedgeplatform.intel.com/2026.3/OEP-articles/contribution-guide.html#repository-cloning-partial-cloning).
 
    ```bash
@@ -53,7 +53,7 @@ platform, see [Docker Documentation](https://docs.docker.com/) for an introducti
 
     ```bash
     export REASONING_MODEL_NAME=<model-name>    # e.g. OpenVINO/Qwen3.6-35B-A3B-int4-ov, OpenVINO/Qwen3.5-9B-int8-ov, OpenVINO/Qwen2.5-14B-Instruct-int4-ov
-    export TAG=2026.3.0-rc2
+    export TAG=2026.3.0
     ```
 
 4. **Run the _Smart Route Planning Agent_ along with all dependencies:**
