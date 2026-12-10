@@ -10,17 +10,14 @@ You can enable the RAG chatbot by following the steps below:
 
    ```bash
    ./model_download_scripts/download_models.sh \
-     --model microsoft/Phi-3.5-mini-instruct \
+     --model OpenVINO/Phi-3.5-mini-instruct-int8-ov \
      --type llm \
-     --device CPU \
-     --weight-format int8
+     --device CPU
    ```
 
-   > [!NOTE]
-   > NPU support is limited to a subset of LLMs. Refer to the [OpenVINO LLMs Hugging Face collection](https://huggingface.co/collections/OpenVINO/llms-optimized-for-npu)
-   > for supported models, and pass `--device NPU` (which requires `int4` quantization).
+   This stores the model under `llm_models/`.
 
-   This stores the model under `llm_models/`. See the [model preparation guide](../get-started/model-preparation.md) for detailed usage.
+   See the [model preparation guide](../get-started/model-preparation.md#optional-download-an-llm-model-for-rag) for detailed usage.
 
 2. Set `COMPOSE_PROFILES` and `ENABLE_RAG` to `true` in the `.env` file, so the `rag` service, the embedding service, and the vector database are started alongside the core stack, and the chat icon is shown on the dashboard.
 

@@ -66,14 +66,17 @@ This script sets these important values:
 
 ### 3. Download Models (one-time)
 
-Download a VLM model that is required to generate captions. For default CPU example:
+Download a pre-converted OpenVINO VLM model that is required to generate captions. For default CPU example:
 
 ```bash
 ./model_download_scripts/download_models.sh \
-  --model OpenGVLab/InternVL2-1B \
-  --type vlm \
-  --weight-format int8
+  --model OpenVINO/InternVL2-1B-int8-ov \
+  --type vlm
 ```
+
+> Browse available pre-converted OpenVINO VLMs in the [Visual Language Models collection on Hugging Face](https://huggingface.co/collections/OpenVINO/visual-language-models).
+>
+> For models optimized to run on NPU, see the [VLMs for NPU collection on Hugging Face](https://huggingface.co/collections/OpenVINO/vlms-optimized-for-npu). Look for the model with `-int4-cw` suffix.
 
 #### Gated Hugging Face models
 
@@ -89,16 +92,12 @@ By default the model is converted on CPU. To explicitly set the device:
 
 ```bash
 ./model_download_scripts/download_models.sh \
-  --model <vlm-model-of-choice-from-huggingface> \
+  --model <vlm-model-from-huggingface> \
   --type vlm \
-  --weight-format int8 \
   --device <CPU|GPU|NPU>
 ```
 
-> [!NOTE]
-> NPU currently requires `int4` quantization for VLM conversion. If you pass `--device NPU` with `int8` or `fp16`, the script automatically overrides it to `int4`.
-
-See [Model Preparation](./get-started/model-preparation.md) for detailed usage.
+> See [Model Preparation](./get-started/model-preparation.md) for detailed usage.
 
 ### 4. Customize your deployment (Optional)
 
@@ -162,14 +161,13 @@ COMPOSE_PROFILES=rag
 ENABLE_RAG=true
 ```
 
-Download a large language model for the RAG question answering. For example:
+Download a pre-converted OpenVINO large language model for the RAG question answering. For example:
 
 ```bash
 ./model_download_scripts/download_models.sh \
-  --model microsoft/Phi-3.5-mini-instruct \
+  --model OpenVINO/Phi-3.5-mini-instruct-int8-ov \
   --type llm \
-  --device CPU \
-  --weight-format int8
+  --device CPU
 ```
 
 This places the model under `llm_models/`.
