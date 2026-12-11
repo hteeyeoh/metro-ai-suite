@@ -1,4 +1,4 @@
-# Configure Object Detection Pipeline
+# Enable Object Detection Pipeline
 
 Object Detection is an optional configuration to enhances the base live captioning pipeline by integrating object detection as a pre-filtering step. Instead of sending every video frame to the captioning model, only frames containing detected objects are passed to VLM for caption generation. This approach significantly reduces compute overhead while maintaining meaningful captions, as frames without relevant objects are skipped. It is ideal for scenarios where captions should focus on detected entities rather than every frame.
 
@@ -28,6 +28,27 @@ Checks:
 
 - Ensure `ov_detection_models/` contains at least one model directory with OpenVINO IR files.
 - If you downloaded models, re-run the stack so the service rescans.
+
+### Enable debug logs for the detection filter
+
+The `gvadetectionfilter_py` element (which drops frames without detections before they reach the captioner) logs via the gst-python `python` debug category, so its messages are hidden by default.
+
+- In `compose.yaml`, update the `dlstreamer-pipeline-server` service's `GST_DEBUG` env var:
+
+     ```bash
+     # Add the python category at DEBUG level (5) alongside the existing global level
+     - GST_DEBUG=1,python:5
+     ```
+
+- Start the docker compose services.
+- Tail the logs filtered to the filter's messages:
+
+     ```bash
+     docker compose logs -f dlstreamer-pipeline-server | grep -i gvadetectionfilter_py
+     ```
+
+   You should see `detection(s) found, passing buffer through` or `no detections found, dropping buffer` for each frame, confirming the filter is active.
+- Revert `GST_DEBUG` back to `1` afterward, since `python:5` logs every frame and is verbose.
 
 ## Next Steps
 

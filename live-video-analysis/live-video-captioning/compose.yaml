@@ -23,7 +23,7 @@ services:
       - app_network
 
   dlstreamer-pipeline-server:
-    image: intel/dlstreamer-pipeline-server:2026.2.0-ubuntu24
+    image: intel/dlstreamer-pipeline-server:2026.3.0-ubuntu24
     hostname: dlstreamer-pipeline-server
     container_name: dlstreamer-pipeline-server
     read_only: false
@@ -78,7 +78,9 @@ services:
       - "/tmp:/tmp"
       - ./ov_models:/home/pipeline-server/models
       - ./ov_detection_models:/home/pipeline-server/detection_models
-      - ./user_scripts/:/home/pipeline-server/gvapython/publisher/
+      # Mounted the custom Python GStreamer plugins directory into the container
+      # auto-discovers custom python plugins without needing a custom GST_PLUGIN_PATH
+      - ./user_scripts/python:/opt/intel/dlstreamer/gstreamer/lib/gstreamer-1.0/python
       - ./config.json:/home/pipeline-server/config.json:ro
     group_add:
       # render group ID for ubuntu 20.04 host OS

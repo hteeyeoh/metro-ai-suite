@@ -150,7 +150,7 @@ Download a detection model. For example:
 
 This places the model under `ov_detection_models/`.
 
-See [Configure Object Detection Pipeline](./how-to-guides/configure-object-detection-pipeline.md) for full details.
+See [Enable Object Detection Pipeline](./how-to-guides/enable-object-detection-pipeline.md) for full details.
 
 #### Enable RAG Chatbot
 
