@@ -123,6 +123,16 @@ main {
     visibility: visible;
 }
 
+.icon-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.icon-button:disabled:hover {
+    transform: none;
+}
+
 .panels {
     display: grid;
     gap: 6px;

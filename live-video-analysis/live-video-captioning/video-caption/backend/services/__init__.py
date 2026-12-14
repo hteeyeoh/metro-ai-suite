@@ -18,6 +18,7 @@ from .pipeline_health import (
 )
 from .camera_discovery import discover_capture_cameras
 from .pipeline_server import PipelineServer
+from .rag_health import is_rag_reachable
 
 __all__ = [
     "discover_models",
@@ -34,4 +35,5 @@ __all__ = [
     "stop_pipeline_health_monitor",
     "discover_capture_cameras",
     "PipelineServer",
+    "is_rag_reachable",
 ]

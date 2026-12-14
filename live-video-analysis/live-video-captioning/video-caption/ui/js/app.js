@@ -108,7 +108,7 @@
 
     function openEmbeddedChatPanel() {
         if (!els.chatPanel) return false;
-        ChatApi.configure(`http://${window.location.hostname}:${cfg.liveVideoRagHostPort}`);
+        ChatApi.configure(getRagBaseUrl());
         ChatUI.init({
             composer: els.chatComposer,
             input: els.chatUserInput,
@@ -139,6 +139,20 @@
         els.chatToggle.setAttribute('data-tooltip', 'Open RAG Chatbot');
     }
 
+    function getRagBaseUrl() {
+        return `http://${window.location.hostname}:${cfg.liveVideoRagHostPort}`;
+    }
+
+    function setChatToggleUnavailable() {
+        if (!els.chatToggle) return;
+        els.chatToggle.disabled = true;
+        els.chatToggle.setAttribute('aria-disabled', 'true');
+        els.chatToggle.setAttribute(
+            'data-tooltip',
+            'RAG Chatbot not reachable.'
+        );
+    }
+
     (function initChatToggleVisibility() {
         if (cfg.enableRag !== true) {
             setSectionVisible(els.chatToggle, false);
@@ -146,6 +160,7 @@
             initChatPanelExpansionMode();
             syncChatTooltip();
             els.chatToggle.addEventListener('click', () => {
+                if (els.chatToggle.disabled) return;
                 toggleEmbeddedChatPanel();
             });
 
@@ -157,6 +172,8 @@
                     closeEmbeddedChatPanel();
                 }
             });
+
+            if (cfg.ragReachable !== true) setChatToggleUnavailable();
         }
     })();
 

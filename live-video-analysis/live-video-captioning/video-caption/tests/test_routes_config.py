@@ -38,6 +38,7 @@ class TestRuntimeConfig:
             "defaultRtspUrl",
             "enableDetectionPipeline",
             "enableRag",
+            "ragReachable",
             "liveVideoRagHostPort",
             "captionHistory",
             "metricsServicePort",
@@ -58,3 +59,31 @@ class TestRuntimeConfig:
         payload = json.loads(json_str)
         assert isinstance(payload["captionHistory"], int)
         assert payload["captionHistory"] >= 0
+
+    def test_rag_reachable_is_false_when_rag_disabled(self, client, monkeypatch):
+        """ragReachable is False without a network call when ENABLE_RAG is false."""
+        import backend.routes.config as config_module
+
+        async def _fail_if_called():
+            raise AssertionError("is_rag_reachable should not be called when ENABLE_RAG is false")
+
+        monkeypatch.setattr(config_module, "is_rag_reachable", _fail_if_called)
+        monkeypatch.setattr(config_module, "ENABLE_RAG", False)
+        resp = client.get("/runtime-config.js")
+        json_str = resp.text.removeprefix("window.RUNTIME_CONFIG = ").removesuffix(";")
+        payload = json.loads(json_str)
+        assert payload["ragReachable"] is False
+
+    def test_rag_reachable_reflects_health_check_when_rag_enabled(self, client, monkeypatch):
+        """ragReachable reflects is_rag_reachable() when ENABLE_RAG is true."""
+        import backend.routes.config as config_module
+
+        async def _reachable():
+            return True
+
+        monkeypatch.setattr(config_module, "ENABLE_RAG", True)
+        monkeypatch.setattr(config_module, "is_rag_reachable", _reachable)
+        resp = client.get("/runtime-config.js")
+        json_str = resp.text.removeprefix("window.RUNTIME_CONFIG = ").removesuffix(";")
+        payload = json.loads(json_str)
+        assert payload["ragReachable"] is True

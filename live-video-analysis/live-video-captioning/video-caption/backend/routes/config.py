@@ -16,6 +16,7 @@ from ..config import (
     LIVE_VIDEO_RAG_HOST_PORT,
 )
 from ..models.requests import DEFAULT_PROMPT
+from ..services import is_rag_reachable
 
 router = APIRouter()
 
@@ -23,6 +24,7 @@ router = APIRouter()
 @router.get("/runtime-config.js")
 async def runtime_config() -> Response:
     """Return runtime configuration as JavaScript for the frontend."""
+    rag_reachable = await is_rag_reachable() if ENABLE_RAG else False
     payload = {
         "signalingUrl": SIGNALING_URL,
         "defaultPeerId": PEER_ID,
@@ -32,6 +34,7 @@ async def runtime_config() -> Response:
         "defaultRtspUrl": DEFAULT_RTSP_URL,
         "enableDetectionPipeline": ENABLE_DETECTION_PIPELINE,
         "enableRag": ENABLE_RAG,
+        "ragReachable": rag_reachable,
         "captionHistory": CAPTION_HISTORY,
         "metricsServicePort": METRICS_SERVICE_PORT,
         "liveVideoRagHostPort": LIVE_VIDEO_RAG_HOST_PORT,
