@@ -30,6 +30,7 @@ jobs:
       real-time-scene-understanding_changed: ${{ steps.filter.outputs.real-time-scene-understanding }}
       metro-vision-ai-app-recipe_changed: ${{ steps.filter.outputs.metro-vision-ai-app-recipe }}
       loitering-detection_changed: ${{ steps.filter.outputs.loitering-detection }}
+      smart-corridor_changed: ${{ steps.filter.outputs.smart-corridor }}
       smart-intersection_changed: ${{ steps.filter.outputs.smart-intersection }}
       smart-parking_changed: ${{ steps.filter.outputs.smart-parking }}
       smart-tolling_changed: ${{ steps.filter.outputs.smart-tolling }}
@@ -40,6 +41,7 @@ jobs:
       smart-route-planning-agent_changed: ${{ steps.filter.outputs.smart-route-planning-agent }}
       smart-traffic-intersection-agent_changed: ${{ steps.filter.outputs.smart-traffic-intersection-agent }}
       video-processing-for-nvr_changed: ${{ steps.filter.outputs.video-processing-for-nvr }}
+      virtual-security-guard-agent_changed: ${{ steps.filter.outputs.virtual-security-guard-agent }}
       visual-search-question-and-answering_changed: ${{ steps.filter.outputs.visual-search-question-and-answering }}
       vms-adapter-plugin_changed: ${{ steps.filter.outputs.vms-adapter-plugin }}
 
@@ -74,6 +76,8 @@ jobs:
               - 'metro-vision-ai-app-recipe/docs/user-guide/**'
             loitering-detection:
               - 'metro-vision-ai-app-recipe/loitering-detection/docs/user-guide/**'
+            smart-corridor:
+              - 'metro-vision-ai-app-recipe/smart-corridor/docs/user-guide/**'
             smart-intersection:
               - 'metro-vision-ai-app-recipe/smart-intersection/docs/user-guide/**'
             smart-parking:
@@ -94,6 +98,8 @@ jobs:
               - 'smart-traffic-intersection-agent/docs/user-guide/**'
             video-processing-for-nvr:
               - 'video-processing-for-nvr/docs/user-guide/**'
+            virtual-security-guard-agent:
+              - 'virtual-security-guard-agent/docs/user-guide/**'
             visual-search-question-and-answering:
               - 'visual-search-question-and-answering/docs/user-guide/**'
             vms-adapter-plugin:
@@ -198,6 +204,15 @@ jobs:
     with:
       docs_directory: metro-vision-ai-app-recipe/loitering-detection
 
+  build-smart-corridor:
+    permissions:
+      contents: read # needed for actions/checkout
+    needs: filter
+    if: ${{ needs.filter.outputs.smart-corridor_changed == 'true' }}
+    uses: ./.github/workflows/docs-reusable-workflow.yaml
+    with:
+      docs_directory: metro-vision-ai-app-recipe/smart-corridor
+
   build-smart-intersection:
     permissions:
       contents: read # needed for actions/checkout
@@ -288,6 +303,15 @@ jobs:
     with:
       docs_directory: video-processing-for-nvr
       exclude_patterns: "**/Overview.md"
+
+  build-virtual-security-guard-agent:
+    permissions:
+      contents: read # needed for actions/checkout
+    needs: filter
+    if: ${{ needs.filter.outputs.virtual-security-guard-agent_changed == 'true' }}
+    uses: ./.github/workflows/docs-reusable-workflow.yaml
+    with:
+      docs_directory: virtual-security-guard-agent
 
   build-visual-search-question-and-answering:
     permissions:
