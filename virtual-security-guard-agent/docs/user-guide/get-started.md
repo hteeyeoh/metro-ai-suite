@@ -13,7 +13,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # Get Started
 
-The **Virtual Security Guard Agent (VSG) Agent** console runs in a single container and
+The **Virtual Security Guard (VSG) Agent** console runs in a single container and
 proxies requests to two upstreams: the **Hermes** API server and the
 **Video Search and Summarization (VSS)** gateway. Argus, the VSG agent, runs on the Hermes
 agent server. The console has no backend or database of its own.
@@ -67,7 +67,7 @@ To change other settings, edit `deploy/.env`:
 | `HERMES_API_KEY` | *(required)* | Hermes `API_SERVER_KEY` from `~/.hermes/.env`. NGINX adds it to Hermes requests. |
 | `VSS_BASE_URL` | `http://127.0.0.1:12345` | The NGINX gateway address configured by `VSS_BASE_URL` (serves `/manager` and `/datastore`). |
 | `VSG_FLOORPLAN` | `simple` | Default floorplan: `deploy/floorplans/<name>.json`, mounted into the container. Ships with `simple` (`camera_1`…`camera_4`) and `level4`. See [Configure the Floorplan](./how-to-guides/configure-floorplan.md). |
-| `VSG_UI_HOST` | `0.0.0.0` | Set `VSG_UI_HOST` to `127.0.0.1`, to keep the console local. |
+| `VSG_UI_HOST` | `0.0.0.0` | Set `VSG_UI_HOST` to `127.0.0.1` to keep the console local. |
 | `VSG_UI_PORT` | `12346` | Console port. |
 
 `REGISTRY` and `TAG` select the image. With `make`, pass them as arguments (see
