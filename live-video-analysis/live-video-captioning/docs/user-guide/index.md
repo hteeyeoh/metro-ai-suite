@@ -11,7 +11,14 @@
 </div>
 hide_directive-->
 
-**Live Video Captioning** deploys AI-powered captioning for live video streams with Deep Learning Streamer (DL Streamer) and OpenVINO™ Vision Language Models. You can process RTSP streams, generate real-time captions, and monitor performance metrics on a dashboard.
+**Live Video Captioning** deploys AI-powered captioning for live video streams with Deep Learning Streamer (DL Streamer) and OpenVINO™ Vision Language Models. You can process RTSP streams, generate real-time captions, and monitor performance metrics on a dashboard. An optional Retrieval-Augmented Generation (RAG) chatbot lets you ask natural-language questions grounded in the generated captions.
+
+## Modes of Operation
+
+Live Video Captioning can run in two modes:
+
+- **Video Captioning (default)**: Ingests RTSP/camera streams, samples frames through a DL Streamer pipeline, and uses a VLM to generate real-time captions, displayed on a dashboard with performance metrics.
+- **Video Captioning + RAG Chatbot (optional)**: Adds a RAG chatbot on top of the default mode. Captions are converted into embeddings and stored in a vector database (VDMS); a chat panel on the dashboard lets you ask natural-language questions grounded in the captured video context. Enabled via the `rag` Docker Compose profile — see [Enable RAG Chatbot](./how-to-guides/enable-rag-chatbot.md).
 
 The key features are:
 
@@ -26,8 +33,6 @@ The key features are:
 **Alert Mode**: Optional alert styling for binary classification prompts (“Yes”/“No”).
 
 **Object-Detection-Model Support**: Optionally integrate YOLO-based detection models into the pipeline to enable object detection and frame filtering.
-
-**RAG Chatbot**: Optionally convert generated captions into searchable embeddings stored in a vector database (VDMS), then answer natural-language questions about the live video context using an OpenVINO-optimized LLM. Enabled via the `rag` Docker Compose profile and surfaced as a chat panel on the dashboard.
 
 ## Use Cases
 
