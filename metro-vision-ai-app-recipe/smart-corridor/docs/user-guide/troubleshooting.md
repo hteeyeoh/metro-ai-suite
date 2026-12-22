@@ -140,15 +140,15 @@ Synchronize system time using Network Time Protocol (NTP):
 ### 7. `scene-uploader` fails to due to `import-timeout`
 
 ```
- Container metro-vision-ai-app-recipe-web-1 Healthy 
- Container metro-vision-ai-app-recipe-scene-uploader-1 Starting 
- Container metro-vision-ai-app-recipe-scene-uploader-1 Started 
- Container metro-vision-ai-app-recipe-scene-uploader-1 Waiting 
- Container metro-vision-ai-app-recipe-web-1 Waiting 
- Container metro-vision-ai-app-recipe-scene-uploader-1 Waiting 
- Container metro-vision-ai-app-recipe-web-1 Waiting 
- Container metro-vision-ai-app-recipe-web-1 Healthy 
- Container metro-vision-ai-app-recipe-web-1 Healthy 
+ Container metro-vision-ai-app-recipe-web-1 Healthy
+ Container metro-vision-ai-app-recipe-scene-uploader-1 Starting
+ Container metro-vision-ai-app-recipe-scene-uploader-1 Started
+ Container metro-vision-ai-app-recipe-scene-uploader-1 Waiting
+ Container metro-vision-ai-app-recipe-web-1 Waiting
+ Container metro-vision-ai-app-recipe-scene-uploader-1 Waiting
+ Container metro-vision-ai-app-recipe-web-1 Waiting
+ Container metro-vision-ai-app-recipe-web-1 Healthy
+ Container metro-vision-ai-app-recipe-web-1 Healthy
  Container metro-vision-ai-app-recipe-scene-uploader-1 Error service "scene-uploader" didn't complete successfully: exit 1
  Container metro-vision-ai-app-recipe-scene-uploader-1 Error service "scene-uploader" didn't complete successfully: exit 1
 service "scene-uploader" didn't complete successfully: exit 1
@@ -206,7 +206,7 @@ If Out of Memory in the form of machine restart or unexpected exit of container 
   docker compose logs
   ```
 
-### 2. Port Conflicts
+### 2. Port Conflicts in Docker Deployments
 
 - Update the `ports` section in the Compose file to resolve conflicts.
 
